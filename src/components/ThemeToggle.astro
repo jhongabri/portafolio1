@@ -1,0 +1,33 @@
+---
+---
+
+
+<button id="theme-toggle" class="p-2 rounded bg-gray-200 dark:bg-gray-700">
+  Cambiar tema
+</button>
+
+<script>
+  // Ejecutar cuando el DOM esté listo
+  document.addEventListener("DOMContentLoaded", () => {
+    const button = document.getElementById("theme-toggle");
+
+    if (!button) return; // seguridad para evitar error null
+
+    // Evento de clic para alternar el tema
+    button.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+
+      // Guardar preferencia en localStorage
+      if (document.documentElement.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+      } else {
+        localStorage.setItem("theme", "light");
+      }
+    });
+
+    // Al cargar la página, aplicamos la preferencia guardada
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  });
+</script>
